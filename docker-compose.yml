@@ -1,0 +1,54 @@
+services:
+  floci:
+    image: floci/floci:latest
+    container_name: floci
+
+    tty: true
+
+    ports:
+      # AWS endpoint principal
+      - "4566:4566"
+
+      # Redis / ElastiCache
+      - "6379-6399:6379-6399"
+
+      # PostgreSQL / MySQL proxies
+      - "7001-7099:7001-7099"
+
+    environment:
+      # Región default
+      FLOCI_DEFAULT_REGION: us-east-1
+
+      # Persistencia balanceada
+      FLOCI_STORAGE_MODE: hybrid
+
+      # Networking interno
+      FLOCI_SERVICES_DOCKER_NETWORK: floci_default
+
+      # Base de URLs internas
+      FLOCI_HOSTNAME: floci
+      FLOCI_BASE_URL: http://floci:4566
+
+      # Puerto base para RDS proxies
+      FLOCI_SERVICES_RDS_PROXY_BASE_PORT: "7001"
+
+      # Hot reload para Lambda
+      FLOCI_SERVICES_LAMBDA_HOT_RELOAD_ENABLED: "true"
+
+    volumes:
+      # Persistencia
+      - /home/jesus/docker/app_data/floci:/app/data
+
+      # Docker socket (MUY importante)
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    restart: unless-stopped
+
+    networks:
+      floci_default:
+        aliases:
+          - localhost.floci.io
+
+networks:
+  floci_default:
+    name: floci_default
