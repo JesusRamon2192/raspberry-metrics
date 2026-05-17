@@ -2,6 +2,8 @@
 
 ![Dashboard](images/dashboard.jpeg)
 
+**Dashboard Público:** [Ver Métricas de Raspberry Pi](https://grafana.jesusmalo.org/public-dashboards/dfdd014c115245dd97890f9207ffe175)
+
 Mini plataforma de monitoreo inspirada en arquitecturas modernas de observabilidad utilizando:
 
 - Floci (AWS local emulator)
