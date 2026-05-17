@@ -1,5 +1,7 @@
 # Monitoring Lab - AWS Local Stack with Floci
 
+![Dashboard](images/dashboard.jpeg)
+
 Mini plataforma de monitoreo inspirada en arquitecturas modernas de observabilidad utilizando:
 
 - Floci (AWS local emulator)
